@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects — Dhatrika Shourya</title>
+<meta name="description" content="Project source files by Dhatrika Shourya — AI, computer vision, full-stack, and systems projects, browsed as a code editor."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #161616;
+  --editor-bg: #0d0d0d;
+  --gutter: #0a0a0a;
+  --surface: #1a1a1a;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0ece4;
+  --muted: #888880;
+  --muted2: #5a5a54;
+  --accent: #c8f542;
+  --accent2: #f5e642;
+  --accent-dim: rgba(200,245,66,0.12);
+  --string-color: #f5e642;
+  --comment-color: #6b7280;
+  --tag-color: #7dd3fc;
+  --nav-bg: rgba(10,10,10,0.92);
+}
+[data-theme="light"] {
+  --bg: #f5f4f0;
+  --bg2: #eeede8;
+  --bg3: #e8e6e0;
+  --editor-bg: #faf9f6;
+  --gutter: #eeede8;
+  --surface: #dddbd4;
+  --border: rgba(0,0,0,0.1);
+  --border2: rgba(0,0,0,0.18);
+  --text: #1a1a14;
+  --muted: #6b6b60;
+  --muted2: #9a9a8e;
+  --accent: #5a8a00;
+  --accent2: #7a6a00;
+  --accent-dim: rgba(90,138,0,0.1);
+  --string-color: #7a6a00;
+  --comment-color: #8a8a7e;
+  --tag-color: #0369a1;
+  --nav-bg: rgba(245,244,240,0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+::selection { background: var(--accent); color: #0a0a0a; }
+button { font-family: inherit; }
+
+/* ══ TOP BAR ══ */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; height: 56px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.back-link { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; font-family: 'JetBrains Mono', monospace; }
+.back-link:hover { color: var(--accent); }
+.topbar-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted2); display: flex; align-items: center; gap: 0.5rem; }
+.topbar-title .sep { opacity: 0.4; }
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle-mini { background: var(--surface); border: 1px solid var(--border2); border-radius: 6px; padding: 0.4rem 0.7rem; cursor: pointer; font-size: 12px; color: var(--muted); transition: border-color 0.2s, color 0.2s; }
+.theme-toggle-mini:hover { border-color: var(--accent); color: var(--text); }
+@media (max-width: 700px) { .topbar-title { display: none; } }
+
+/* ══ EDITOR SHELL ══ */
+.editor-shell { display: flex; height: calc(100vh - 56px); }
+
+/* ── FILE TREE ── */
+.tree-panel {
+  width: 260px; flex-shrink: 0;
+  background: var(--gutter);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+.tree-section-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); padding: 0.4rem 1.25rem; }
+.tree-folder { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--text); cursor: pointer; user-select: none; }
+.tree-folder svg.chevron { transition: transform 0.2s ease; flex-shrink: 0; color: var(--muted); }
+.tree-folder.collapsed svg.chevron { transform: rotate(-90deg); }
+.tree-folder .folder-icon { color: var(--accent); flex-shrink: 0; }
+.tree-children { overflow: hidden; transition: max-height 0.25s ease; }
+.tree-children.collapsed { max-height: 0 !important; }
+.tree-file {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.42rem 1.25rem 0.42rem 2.6rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+  color: var(--muted); cursor: pointer; border-left: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.tree-file:hover { background: var(--bg2); color: var(--text); }
+.tree-file.active { background: var(--accent-dim); color: var(--text); border-left-color: var(--accent); }
+.tree-file .file-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.tree-file .file-ext { color: var(--muted2); margin-left: auto; font-size: 10.5px; }
+@media (max-width: 900px) { .tree-panel { display: none; } }
+
+/* ── MOBILE FILE SELECT ── */
+.mobile-file-strip { display: none; gap: 0.5rem; overflow-x: auto; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); background: var(--gutter); -webkit-overflow-scrolling: touch; }
+.mobile-file-strip::-webkit-scrollbar { display: none; }
+.mobile-file-chip { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 0.45rem 0.9rem; border: 1px solid var(--border2); border-radius: 6px; background: var(--bg2); color: var(--muted); white-space: nowrap; cursor: pointer; }
+.mobile-file-chip.active { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+@media (max-width: 900px) { .mobile-file-strip { display: flex; } }
+
+/* ── EDITOR AREA ── */
+.editor-area { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--editor-bg); }
+
+/* tab bar */
+.tab-bar { display: flex; align-items: stretch; background: var(--gutter); border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+.tab-bar::-webkit-scrollbar { height: 0; }
+.tab {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0 0.9rem; height: 42px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+  color: var(--muted); background: transparent;
+  border-right: 1px solid var(--border);
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  position: relative;
+}
+.tab.active { background: var(--editor-bg); color: var(--text); }
+.tab.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.tab .tab-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.tab .tab-close { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border-radius: 3px; color: var(--muted2); flex-shrink: 0; }
+.tab .tab-close:hover { background: var(--border2); color: var(--text); }
+
+/* breadcrumb */
+.breadcrumb { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted2); padding: 0.6rem 1.5rem 0; flex-shrink: 0; display: flex; align-items: center; gap: 0.4rem; }
+.breadcrumb .crumb-accent { color: var(--accent); }
+
+/* code pane */
+.code-pane { flex: 1; overflow-y: auto; }
+.code-inner { display: flex; min-height: 100%; }
+.code-inner.is-empty { display: flex; }
+.gutter-col {
+  flex-shrink: 0; width: 52px; text-align: right;
+  padding: 1.75rem 0.75rem 4rem 0;
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9;
+  color: var(--muted2); background: var(--gutter); border-right: 1px solid var(--border);
+  user-select: none;
+}
+.code-content { flex: 1; padding: 1.75rem clamp(1.25rem, 3vw, 3rem) 5rem; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.9; max-width: 880px; }
+
+.cmt { color: var(--comment-color); }
+.cmt-block { margin-bottom: 0.15rem; }
+.kw { color: var(--tag-color); }
+.str { color: var(--string-color); }
+.fn { color: var(--accent); }
+
+.doc-title-line { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.4rem 0 1.6rem; flex-wrap: wrap; }
+.doc-title {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: clamp(26px, 3.4vw, 38px); color: var(--text); letter-spacing: -0.01em;
+}
+.doc-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(200,245,66,0.25); border-radius: 4px; padding: 3px 10px; }
+
+.meta-block { margin: 1.5rem 0 2rem; padding: 1rem 1.25rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 1rem; }
+.meta-cell .mk { color: var(--comment-color); }
+.meta-cell .mv { color: var(--text); font-weight: 500; }
+
+.readme-line { color: var(--text); margin-bottom: 0.85rem; }
+.readme-line .indent { opacity: 0; width: 0; }
+
+.array-block { margin: 0.3rem 0 1.6rem; }
+.array-item { display: flex; gap: 0.6rem; margin-bottom: 0.55rem; padding-left: 1.5rem; }
+.array-item .punc { color: var(--muted2); flex-shrink: 0; }
+.array-item .val { color: var(--text); }
+
+.stack-line { margin: 0.3rem 0 1.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-left: 1.5rem; }
+.stack-tag-chip { font-size: 12px; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(200,245,66,0.2); border-radius: 4px; padding: 3px 10px; }
+
+.run-block { margin-top: 0.5rem; padding: 1rem 1.25rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.run-cmd { font-size: 12.5px; color: var(--muted); }
+.run-cmd .prompt-sym { color: var(--accent); margin-right: 0.5rem; }
+.run-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--accent); color: #0a0a0a; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; transition: opacity 0.2s, transform 0.2s; }
+.run-link:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.eof-marker { color: var(--muted2); font-size: 11px; margin-top: 2rem; opacity: 0.6; }
+
+/* status bar */
+.status-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; height: 24px; background: var(--accent); color: #0a0a0a; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0; }
+.status-left, .status-right { display: flex; align-items: center; gap: 1rem; }
+.status-bar span { display: flex; align-items: center; gap: 0.3rem; }
+@media (max-width: 480px) { .status-right .lang-lbl, .status-right .enc-lbl { display: none; } }
+
+/* fade-in for switched file */
+.code-content { animation: fadeContent 0.25s ease; }
+@keyframes fadeContent { from { opacity: 0; } to { opacity: 1; } }
+
+/* ══ EMPTY STATE ══ */
+.empty-state {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.25rem; padding: 2rem; text-align: center; animation: fadeContent 0.3s ease;
+}
+.empty-mark { font-family: 'DM Serif Display', serif; font-style: italic; font-size: clamp(40px, 6vw, 64px); color: var(--border2); letter-spacing: -0.02em; user-select: none; }
+.empty-title { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+.empty-hint { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted2); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+.empty-hint kbd { background: var(--surface); border: 1px solid var(--border2); border-radius: 4px; padding: 2px 7px; font-size: 11px; color: var(--text); }
+.empty-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+.empty-list button {
+  background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px;
+  padding: 0.55rem 1.1rem; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.empty-list button:hover { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+.empty-list .file-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    portfolio
+  </a>
+  <span class="topbar-title">dhatrika-shourya<span class="sep">/</span>projects<span class="sep">/</span><span id="activeFileLabel">no file open</span></span>
+  <div class="topbar-right">
+    <button class="theme-toggle-mini" id="themeToggleMini">🌙 dark</button>
+  </div>
+</div>
+
+<div class="mobile-file-strip" id="mobileFileStrip"></div>
+
+<div class="editor-shell">
+  <nav class="tree-panel">
+    <p class="tree-section-lbl">Explorer</p>
+    <div class="tree-folder" id="folderToggle">
+      <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <svg class="folder-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+      projects
+    </div>
+    <div class="tree-children" id="treeChildren"></div>
+  </nav>
+
+  <div class="editor-area">
+    <div class="tab-bar" id="tabBar"></div>
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="code-pane" id="codePane">
+      <div class="code-inner" id="codeInner">
+        <div class="gutter-col" id="gutterCol"></div>
+        <div class="code-content" id="codeContent"></div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="status-left">
+        <span>⎇ main</span>
+        <span id="fileSizeLbl">— B</span>
+      </div>
+      <div class="status-right">
+        <span class="enc-lbl">UTF-8</span>
+        <span class="lang-lbl" id="langLbl">Markdown</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    file: "smart-traffic.md", color: "#7dd3fc", ext: "MD",
+    cat: "AI / Computer Vision", titleMain: "Smart Traffic", titleSub: "Optimization System",
+    year: "2026", role: "AI Developer", lines: 38,
+    stat: { label: "Live FPS", value: "15–20" },
+    summary: [
+      "An AI-driven traffic management system that watches live camera feeds and adjusts",
+      "signal timing in real time, instead of relying on fixed-interval timers."
+    ],
+    highlights: [
+      "Uses YOLOv8 for real-time vehicle detection and lane-wise density analysis across feeds.",
+      "Processes live video at 15–20 FPS while holding detection accuracy steady.",
+      "Adaptive signal logic reduces congestion based on live lane density, not fixed timers."
+    ],
+    stack: ["Python", "YOLOv8", "OpenCV", "Computer Vision"],
+    github: "https://github.com/Shouryadhatrika"
+  },
+  {
+    file: "medscan-classifier.md", color: "#f472b6", ext: "MD",
+    cat: "AI / Healthcare", titleMain: "MedScan", titleSub: "Classifier",
+    year: "2025", role: "Full-stack Developer", lines: 34,
+    stat: { label: "Data handling", value: "Secure" },
+    summary: [
+      "A web-based X-ray classification tool that gives clinicians a fast automated first pass,",
+      "backed by a secured store for patient and diagnostic records."
+    ],
+    highlights: [
+      "Built an upload interface for X-ray images with automated disease classification.",
+      "Integrated MySQL for secure storage and retrieval of patient/diagnostic data.",
+      "Kept inference and data access cleanly separated in the Flask backend."
+    ],
+    stack: ["Python", "Flask", "MySQL", "Machine Learning"],
+    github: "https://github.com/Shouryadhatrika"
+  },
+  {
+    file: "agrofarms.md", color: "#86efac", ext: "MD",
+    cat: "Full-Stack / E-Commerce", titleMain: "AgroFarms", titleSub: "Marketplace",
+    year: "2025", role: "Full-stack Developer", lines: 31,
+    stat: { label: "Intermediaries", value: "0" },
+    summary: [
+      "A direct farmer-to-consumer marketplace that removes supply-chain middlemen,",
+      "letting farmers list produce and buyers purchase directly."
+    ],
+    highlights: [
+      "Built a responsive React frontend calling a PHP/MySQL backend over a REST API.",
+      "Designed the data model around direct transactions, no intermediaries.",
+      "Kept the buying flow simple for users with varying tech familiarity."
+    ],
+    stack: ["React", "JavaScript", "PHP", "MySQL"],
+    github: "https://github.com/Shouryadhatrika"
+  },
+  {
+    file: "faminto.md", color: "#fca5a5", ext: "MD",
+    cat: "Full-Stack / Campus Tech", titleMain: "FamInto", titleSub: "Campus Delivery",
+    year: "2024", role: "Full-stack Developer", lines: 29,
+    stat: { label: "Query latency", value: "Optimised" },
+    summary: [
+      "A Zomato/Swiggy-style delivery platform built for campus use, covering the full",
+      "order lifecycle from browsing to checkout to admin order management."
+    ],
+    highlights: [
+      "Built cart, checkout, and order-tracking flows for a campus delivery use case.",
+      "Built an admin dashboard for vendor order management and status updates.",
+      "Optimised SQL queries to cut order-processing latency under concurrent load."
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    github: "https://github.com/Shouryadhatrika"
+  },
+  {
+    file: "voting-system.c", color: "#fcd34d", ext: "C",
+    cat: "Systems / DSA", titleMain: "Online Voting", titleSub: "System",
+    year: "2024", role: "Systems Developer", lines: 26,
+    stat: { label: "Votes / voter", value: "1" },
+    summary: [
+      "A secure digital election simulation in C, focused on the fundamentals:",
+      "authenticating voters, blocking duplicates, and tallying results automatically."
+    ],
+    highlights: [
+      "Implemented voter authentication and duplicate-vote prevention with structs.",
+      "Used pointers and file I/O to persist vote records between runs.",
+      "Built automated result computation to tally outcomes without manual steps."
+    ],
+    stack: ["C Language", "File I/O", "Data Structures"],
+    github: "https://github.com/Shouryadhatrika"
+  }
+];
+
+let openTabs = [];
+let activeIndex = null;
+
+function buildTree() {
+  const container = document.getElementById('treeChildren');
+  const mobileStrip = document.getElementById('mobileFileStrip');
+  container.innerHTML = '';
+  mobileStrip.innerHTML = '';
+  PROJECTS.forEach((p, i) => {
+    const f = document.createElement('div');
+    f.className = 'tree-file' + (i === activeIndex ? ' active' : '');
+    f.innerHTML = `<span class="file-dot" style="background:${p.color}"></span>${p.file}<span class="file-ext">${p.ext}</span>`;
+    f.addEventListener('click', () => openFile(i));
+    container.appendChild(f);
+
+    const chip = document.createElement('div');
+    chip.className = 'mobile-file-chip' + (i === activeIndex ? ' active' : '');
+    chip.textContent = p.file;
+    chip.addEventListener('click', () => openFile(i));
+    mobileStrip.appendChild(chip);
+  });
+}
+
+function buildTabs() {
+  const bar = document.getElementById('tabBar');
+  bar.innerHTML = '';
+  openTabs.forEach(idx => {
+    const p = PROJECTS[idx];
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (idx === activeIndex ? ' active' : '');
+    tab.innerHTML = `<span class="tab-dot" style="background:${p.color}"></span>${p.file}<span class="tab-close" data-idx="${idx}">×</span>`;
+    tab.addEventListener('click', (e) => {
+      if (e.target.classList.contains('tab-close')) return;
+      activeIndex = idx;
+      render();
+    });
+    tab.querySelector('.tab-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeTab(idx);
+    });
+    bar.appendChild(tab);
+  });
+}
+
+function closeTab(idx) {
+  const pos = openTabs.indexOf(idx);
+  openTabs = openTabs.filter(t => t !== idx);
+  if (activeIndex === idx) {
+    activeIndex = openTabs.length ? openTabs[Math.max(0, pos - 1)] : null;
+  }
+  render();
+}
+
+function openFile(idx) {
+  if (!openTabs.includes(idx)) openTabs.push(idx);
+  activeIndex = idx;
+  render();
+}
+
+function renderBreadcrumb() {
+  const breadcrumbEl = document.getElementById('breadcrumb');
+  if (activeIndex === null) {
+    breadcrumbEl.innerHTML = `projects`;
+    document.getElementById('activeFileLabel').textContent = 'no file open';
+    document.getElementById('langLbl').textContent = '—';
+    document.getElementById('fileSizeLbl').textContent = '— B';
+    return;
+  }
+  const p = PROJECTS[activeIndex];
+  breadcrumbEl.innerHTML =
+    `projects <span class="crumb-accent">›</span> ${p.file}`;
+  document.getElementById('activeFileLabel').textContent = p.file;
+  document.getElementById('langLbl').textContent = p.ext === 'C' ? 'C' : 'Markdown';
+  document.getElementById('fileSizeLbl').textContent = (p.lines * 19) + ' B';
+}
+
+function renderCode() {
+  const inner = document.getElementById('codeInner');
+
+  if (activeIndex === null) {
+    inner.classList.add('is-empty');
+    inner.innerHTML = `
+      <div class="empty-state">
+        <span class="empty-mark">‹/›</span>
+        <p class="empty-title">No file is open</p>
+        <p class="empty-hint">Select a project from the <strong style="color:var(--text)">explorer</strong> to view its source</p>
+        <div class="empty-list">
+          ${PROJECTS.map((p, i) => `<button data-open="${i}"><span class="file-dot" style="background:${p.color}"></span>${p.file}</button>`).join('')}
+        </div>
+        <p class="empty-hint" style="margin-top:0.75rem"><kbd>⌘</kbd><kbd>←</kbd><kbd>⌘</kbd><kbd>→</kbd> to cycle files once one is open</p>
+      </div>
+    `;
+    inner.querySelectorAll('.empty-list button').forEach(btn => {
+      btn.addEventListener('click', () => openFile(parseInt(btn.dataset.open, 10)));
+    });
+    document.getElementById('codePane').scrollTop = 0;
+    return;
+  }
+
+  inner.classList.remove('is-empty');
+  inner.innerHTML = `<div class="gutter-col" id="gutterCol"></div><div class="code-content" id="codeContent"></div>`;
+
+  const p = PROJECTS[activeIndex];
+  const num = String(activeIndex + 1).padStart(2, '0');
+  const isC = p.ext === 'C';
+  const c1 = isC ? '//' : '<!--';
+  const c2 = isC ? '' : '-->';
+
+  const html = `
+    <div class="cmt-block cmt">${c1} project ${num} of ${String(PROJECTS.length).padStart(2,'0')} ${c2}</div>
+    <div class="cmt-block cmt">${c1} category: ${p.cat} ${c2}</div>
+
+    <div class="doc-title-line">
+      <span class="doc-title">${p.titleMain} ${p.titleSub}</span>
+      <span class="doc-badge">${p.year}</span>
+    </div>
+
+    <div class="meta-block">
+      <div class="meta-cell"><span class="mk">role</span><br><span class="mv">${p.role}</span></div>
+      <div class="meta-cell"><span class="mk">year</span><br><span class="mv">${p.year}</span></div>
+      <div class="meta-cell"><span class="mk">${p.stat.label.toLowerCase()}</span><br><span class="mv">${p.stat.value}</span></div>
+    </div>
+
+    <div class="cmt-block cmt">${c1} summary ${c2}</div>
+    ${p.summary.map(line => `<div class="readme-line">${line}</div>`).join('')}
+
+    <div class="cmt-block cmt" style="margin-top:1.4rem">${c1} highlights[] ${c2}</div>
+    <div class="array-block">
+      ${p.highlights.map((h, i) => `<div class="array-item"><span class="punc">${i}:</span><span class="val">${h}</span></div>`).join('')}
+    </div>
+
+    <div class="cmt-block cmt">${c1} stack[] ${c2}</div>
+    <div class="stack-line">
+      ${p.stack.map(s => `<span class="stack-tag-chip">${s}</span>`).join('')}
+    </div>
+
+    <div class="run-block">
+      <span class="run-cmd"><span class="prompt-sym">$</span>open ${p.file.split('.')[0]} --remote</span>
+      <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="run-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        open in github
+      </a>
+    </div>
+
+    <div class="eof-marker">${c1} EOF ${c2}</div>
+  `;
+
+  document.getElementById('codeContent').innerHTML = html;
+
+  const gutter = document.getElementById('gutterCol');
+  let g = '';
+  for (let i = 1; i <= p.lines; i++) g += i + '<br>';
+  gutter.innerHTML = g;
+
+  document.getElementById('codePane').scrollTop = 0;
+}
+
+function render() {
+  buildTree();
+  buildTabs();
+  renderBreadcrumb();
+  renderCode();
+}
+
+document.getElementById('folderToggle').addEventListener('click', () => {
+  document.getElementById('folderToggle').classList.toggle('collapsed');
+  document.getElementById('treeChildren').classList.toggle('collapsed');
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'ArrowRight') {
+    e.preventDefault();
+    const next = activeIndex === null ? 0 : (activeIndex + 1) % PROJECTS.length;
+    openFile(next);
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const prev = activeIndex === null ? 0 : (activeIndex - 1 + PROJECTS.length) % PROJECTS.length;
+    openFile(prev);
+  }
+});
+
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeToggleMini');
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
+  themeBtn.textContent = t === 'light' ? '☀️ light' : '🌙 dark';
+}
+setTheme(localStorage.getItem('theme') || 'dark');
+themeBtn.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uses — Dhatrika Shourya</title>
+<meta name="description" content="The tools, stack, hardware, and software Dhatrika Shourya uses daily for AI, full-stack, and government infrastructure projects."/>
+
+<!-- OG / Social -->
+<meta property="og:title" content="Uses — Dhatrika Shourya"/>
+<meta property="og:description" content="My daily stack: hardware, editors, languages, and tools for AI and full-stack development."/>
+<meta property="og:image" content="https://shouryadhatrika.dev/og-image.jpg"/>
+<meta property="og:url" content="https://shouryadhatrika.dev/uses.html"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+  --bg: #0a0a0a; --bg2: #111111; --bg3: #161616;
+  --surface: #1a1a1a; --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14); --text: #f0ece4;
+  --muted: #888880; --accent: #c8f542; --accent2: #f5e642;
+  --accent-dim: rgba(200,245,66,0.12); --shadow: rgba(0,0,0,0.4);
+  --nav-bg: rgba(10,10,10,0.92);
+}
+[data-theme="light"] {
+  --bg: #f5f4f0; --bg2: #eeede8; --bg3: #e8e6e0;
+  --surface: #dddbd4; --border: rgba(0,0,0,0.1);
+  --border2: rgba(0,0,0,0.18); --text: #1a1a14;
+  --muted: #6b6b60; --accent: #5a8a00; --accent2: #7a6a00;
+  --accent-dim: rgba(90,138,0,0.1); --shadow: rgba(0,0,0,0.12);
+  --nav-bg: rgba(245,244,240,0.94);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+::selection { background: var(--accent); color: #0a0a0a; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; border-bottom: 1px solid var(--border); background: var(--nav-bg); backdrop-filter: blur(16px); }
+.nav-logo { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-logo:hover { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-back { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+.nav-back:hover { color: var(--accent); }
+.theme-toggle { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border2); border-radius: 50px; padding: 0.3rem 0.75rem; cursor: pointer; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; user-select: none; transition: border-color 0.25s; }
+.theme-toggle:hover { border-color: var(--accent); }
+.toggle-track { width: 32px; height: 18px; background: var(--border2); border-radius: 50px; position: relative; transition: background 0.3s; flex-shrink: 0; }
+[data-theme="light"] .toggle-track { background: var(--accent); }
+.toggle-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--text); position: absolute; top: 3px; left: 3px; transition: transform 0.3s ease; }
+[data-theme="light"] .toggle-thumb { transform: translateX(14px); background: #fff; }
+
+/* HERO */
+.uses-hero { padding: 10rem 3rem 5rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.uses-hero::after { content: 'USES'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: 'DM Serif Display', serif; font-size: 220px; color: transparent; -webkit-text-stroke: 1px rgba(128,128,128,0.04); pointer-events: none; letter-spacing: -0.04em; }
+.uses-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.uses-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+.uses-title { font-family: 'DM Serif Display', serif; font-size: clamp(48px, 8vw, 110px); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 2rem; }
+.uses-title em { font-style: italic; color: var(--accent); }
+.uses-desc { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.75; }
+.uses-updated { margin-top: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+.uses-updated span { color: var(--accent); }
+
+/* MAIN LAYOUT */
+.uses-body { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.uses-sidebar { border-right: 1px solid var(--border); padding: 3rem 0; position: sticky; top: 73px; height: calc(100vh - 73px); overflow-y: auto; }
+.sidebar-nav { list-style: none; }
+.sidebar-nav a { display: block; padding: 0.65rem 2rem; font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s, padding-left 0.2s; }
+.sidebar-nav a:hover, .sidebar-nav a.active { color: var(--text); border-left-color: var(--accent); padding-left: 2.4rem; }
+.sidebar-nav .cat-label { padding: 1.5rem 2rem 0.4rem; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--border2); }
+
+/* CONTENT */
+.uses-content { padding: 4rem 4rem 6rem; }
+
+.uses-section { margin-bottom: 5rem; scroll-margin-top: 100px; }
+.uses-section:last-child { margin-bottom: 0; }
+.section-eyebrow { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+.section-eyebrow::before { content: ''; display: block; width: 18px; height: 1px; background: var(--accent); }
+.section-heading { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+
+/* ITEM CARD */
+.uses-grid { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); }
+.uses-item { background: var(--bg); padding: 1.75rem 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; border-bottom: 1px solid var(--border); transition: background 0.25s, padding-left 0.25s; }
+.uses-item:last-child { border-bottom: none; }
+.uses-item:hover { background: var(--bg2); padding-left: 2.4rem; }
+.item-main h3 { font-size: 16px; font-weight: 600; margin-bottom: 0.35rem; }
+.item-main p { font-size: 13px; color: var(--muted); line-height: 1.65; max-width: 540px; }
+.item-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 0.25rem 0.7rem; border: 1px solid var(--border2); color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; align-self: flex-start; flex-shrink: 0; transition: border-color 0.2s, color 0.2s; }
+.uses-item:hover .item-badge { border-color: var(--accent); color: var(--accent); }
+.item-badge.primary { border-color: rgba(200,245,66,0.4); color: var(--accent); }
+[data-theme="light"] .item-badge.primary { border-color: rgba(90,138,0,0.4); }
+
+/* STACK TABLE — languages/frameworks quick-scan */
+.stack-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
+.stack-table th { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding: 0.75rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border); background: var(--bg2); font-weight: 500; }
+.stack-table td { padding: 1rem 1.25rem; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.stack-table tr:last-child td { border-bottom: none; }
+.stack-table tr:hover td { background: var(--bg2); }
+.stack-table td:first-child { font-weight: 600; width: 160px; }
+.stack-table td:nth-child(2) { color: var(--muted); font-size: 13px; }
+.stack-table td:last-child { width: 120px; }
+.level { display: flex; gap: 3px; align-items: center; }
+.level-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border2); }
+.level-dot.filled { background: var(--accent); }
+
+/* CALLOUT */
+.callout { padding: 1.5rem 2rem; border: 1px solid rgba(200,245,66,0.2); background: var(--accent-dim); margin-top: 3rem; display: flex; gap: 1rem; align-items: flex-start; }
+[data-theme="light"] .callout { border-color: rgba(90,138,0,0.2); }
+.callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.callout p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.callout strong { color: var(--text); }
+
+/* FOOTER */
+footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+footer p { font-size: 12px; color: var(--muted); }
+footer a { color: var(--accent); text-decoration: none; font-size: 12px; letter-spacing: 0.06em; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  .uses-hero { padding: 8rem 1.25rem 3rem; }
+  .uses-hero::after { display: none; }
+  .uses-body { grid-template-columns: 1fr; }
+  .uses-sidebar { display: none; }
+  .uses-content { padding: 2.5rem 1.25rem 4rem; }
+  .uses-item { grid-template-columns: 1fr; }
+  footer { padding: 1.5rem 1.25rem; flex-direction: column; align-items: flex-start; }
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">DS ✦ Portfolio</a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span id="themeIcon">🌙</span>
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="uses-hero">
+  <div class="uses-label">Setup & Stack</div>
+  <h1 class="uses-title">What I<br><em>use.</em></h1>
+  <p class="uses-desc">The hardware, software, languages, and tools powering my daily work across AI development, full-stack engineering, and government infrastructure projects.</p>
+  <p class="uses-updated">Last updated <span>June 2026</span></p>
+</div>
+
+<!-- BODY -->
+<div class="uses-body">
+
+  <!-- SIDEBAR -->
+  <aside class="uses-sidebar">
+    <ul class="sidebar-nav">
+      <li class="cat-label">Hardware</li>
+      <li><a href="#hardware">Machine</a></li>
+      <li><a href="#peripherals">Peripherals</a></li>
+      <li class="cat-label">Software</li>
+      <li><a href="#editor">Editor & Terminal</a></li>
+      <li><a href="#apps">Daily Apps</a></li>
+      <li class="cat-label">Stack</li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#frontend">Frontend</a></li>
+      <li><a href="#backend">Backend & DB</a></li>
+      <li><a href="#ai">AI / ML</a></li>
+      <li><a href="#devops">DevOps & Tools</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="uses-content">
+
+    <!-- HARDWARE -->
+    <div class="uses-section reveal" id="hardware">
+      <div class="section-eyebrow">Hardware</div>
+      <h2 class="section-heading">Machine</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Primary Laptop</h3>
+            <p>My daily driver for development, AI training runs, and web builds. Handles Python, VSCode, Docker, and browser-heavy workloads without complaint.</p>
+          </div>
+          <span class="item-badge primary">Daily Driver</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Google Colab / Kaggle Notebooks</h3>
+            <p>Free GPU compute for heavier ML training sessions — fine-tuning models, running YOLOv8 inference pipelines, and prototyping before committing to local runs.</p>
+          </div>
+          <span class="item-badge">Cloud GPU</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="uses-section reveal" id="peripherals">
+      <div class="section-eyebrow">Hardware</div>
+      <h2 class="section-heading">Peripherals</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>External Monitor</h3>
+            <p>Extra screen real-estate for split layouts — code on one side, browser/docs on the other. Essential for the HTP dashboard and multi-file web projects.</p>
+          </div>
+          <span class="item-badge">Productivity</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Mechanical Keyboard</h3>
+            <p>Tactile feedback makes long coding sessions noticeably less fatiguing.</p>
+          </div>
+          <span class="item-badge">Input</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITOR -->
+    <div class="uses-section reveal" id="editor">
+      <div class="section-eyebrow">Software</div>
+      <h2 class="section-heading">Editor & Terminal</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Visual Studio Code</h3>
+            <p>Primary editor for everything — Python, JavaScript, HTML/CSS, and PHP. Extensions: Prettier, ESLint, Python, GitLens, REST Client, and Live Server.</p>
+          </div>
+          <span class="item-badge primary">Primary Editor</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Git Bash / WSL</h3>
+            <p>Unix-style terminal on Windows. Used for git workflows, running Python scripts, and SSH-ing into servers for the HTP web deployment.</p>
+          </div>
+          <span class="item-badge">Terminal</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Postman</h3>
+            <p>API testing and exploration during the GPS fleet management project — inspecting 50+ Traccar API endpoints and verifying REST calls before integrating them.</p>
+          </div>
+          <span class="item-badge">API Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPS -->
+    <div class="uses-section reveal" id="apps">
+      <div class="section-eyebrow">Software</div>
+      <h2 class="section-heading">Daily Apps</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Loom</h3>
+            <p>Screen recording for the 39-video TECDATUM tutorial series I produced for Hyderabad Traffic Police training. Clean, fast, no-fuss recording.</p>
+          </div>
+          <span class="item-badge">Recording</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Figma</h3>
+            <p>Wireframing and UI mockups before committing to code — especially useful for planning multi-page government website layouts.</p>
+          </div>
+          <span class="item-badge">Design</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Notion</h3>
+            <p>Project docs, API reference sheets, checklists. Kept the HTP GPS project's 18-page, 50+ endpoint catalogue organised here.</p>
+          </div>
+          <span class="item-badge">Docs & Planning</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Chrome DevTools</h3>
+            <p>Daily tool for debugging layouts, inspecting live API calls (Network tab), and extracting undocumented endpoints from web apps.</p>
+          </div>
+          <span class="item-badge">Browser</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="uses-section reveal" id="languages">
+      <div class="section-eyebrow">Stack</div>
+      <h2 class="section-heading">Languages</h2>
+      <table class="stack-table">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Used for</th>
+            <th>Proficiency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Python</td>
+            <td>ML, scripting, automation, data processing, Flask backends</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span></div></td>
+          </tr>
+          <tr>
+            <td>JavaScript</td>
+            <td>Frontend interactivity, React, Node, browser scripting</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span></div></td>
+          </tr>
+          <tr>
+            <td>SQL</td>
+            <td>MySQL queries, schema design, DBMS coursework</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span><span class="level-dot"></span></div></td>
+          </tr>
+          <tr>
+            <td>PHP</td>
+            <td>Backend for AgroFarms and FamInto projects</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span><span class="level-dot"></span></div></td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>DSA problem solving, Online Voting System project</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span><span class="level-dot"></span></div></td>
+          </tr>
+          <tr>
+            <td>Java</td>
+            <td>OOP concepts, Scaler Academy coursework</td>
+            <td><div class="level"><span class="level-dot filled"></span><span class="level-dot filled"></span><span class="level-dot"></span><span class="level-dot"></span><span class="level-dot"></span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FRONTEND -->
+    <div class="uses-section reveal" id="frontend">
+      <div class="section-eyebrow">Stack</div>
+      <h2 class="section-heading">Frontend</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>React.js</h3>
+            <p>Component-based UI for AgroFarms e-commerce platform and personal portfolio work. Functional components, hooks, and basic state management.</p>
+          </div>
+          <span class="item-badge primary">Preferred</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>HTML5 / CSS3 + Vanilla JS</h3>
+            <p>Core of the Hyderabad Traffic Police website — ~60 pages built with Bootstrap 5, DM Sans, Font Awesome, and a custom JSON-based cross-page search system.</p>
+          </div>
+          <span class="item-badge">Government Projects</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Bootstrap 5</h3>
+            <p>Rapid responsive layout scaffolding for multi-page government sites where consistency across 60+ pages matters more than pixel-perfect custom CSS.</p>
+          </div>
+          <span class="item-badge">Framework</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKEND -->
+    <div class="uses-section reveal" id="backend">
+      <div class="section-eyebrow">Stack</div>
+      <h2 class="section-heading">Backend & Database</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Flask (Python)</h3>
+            <p>Lightweight REST API server for ML model serving — used in the MedScan Classifier project for X-ray upload and diagnosis endpoints.</p>
+          </div>
+          <span class="item-badge">API</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>MySQL</h3>
+            <p>Relational database across multiple projects. Schema design, query optimisation (reduced latency in FamInto's order processing), and patient data management in MedScan.</p>
+          </div>
+          <span class="item-badge primary">Primary DB</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Traccar</h3>
+            <p>Open-source GPS tracking server powering the Hyderabad Traffic Police fleet management system. Handles real-time vehicle position data via REST and WebSocket APIs.</p>
+          </div>
+          <span class="item-badge">GPS Platform</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>PHP + RESTful APIs</h3>
+            <p>Server-side logic and API layer for the AgroFarms and FamInto full-stack projects, handling authentication, cart management, and order workflows.</p>
+          </div>
+          <span class="item-badge">Backend</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI / ML -->
+    <div class="uses-section reveal" id="ai">
+      <div class="section-eyebrow">Stack</div>
+      <h2 class="section-heading">AI / ML</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>YOLOv8 (Ultralytics)</h3>
+            <p>Real-time vehicle detection at 15–20 FPS for the Smart Traffic Optimization System. Lane-wise density analysis feeding adaptive signal timing algorithms.</p>
+          </div>
+          <span class="item-badge primary">Computer Vision</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>OpenCV</h3>
+            <p>Video stream processing, frame extraction, and pre-processing pipeline for the traffic system. Also used for image normalisation in MedScan.</p>
+          </div>
+          <span class="item-badge">Vision</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Pandas / NumPy</h3>
+            <p>Data wrangling, statistical analysis, and feature engineering during the Summer of AI 2025 cohort at IIIT Hyderabad.</p>
+          </div>
+          <span class="item-badge">Data</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Scikit-learn</h3>
+            <p>Classical ML models, evaluation metrics, and baseline experiments before reaching for deep learning solutions.</p>
+          </div>
+          <span class="item-badge">ML</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Hugging Face + Model Fine-Tuning</h3>
+            <p>Fine-tuned and deployed AI models during the VISWAM.AI program at IIIT-H in collaboration with TASK and HYSEA.</p>
+          </div>
+          <span class="item-badge">LLM/Fine-tuning</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVOPS -->
+    <div class="uses-section reveal" id="devops">
+      <div class="section-eyebrow">Stack</div>
+      <h2 class="section-heading">DevOps & Tools</h2>
+      <div class="uses-grid">
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Git & GitHub</h3>
+            <p>Version control across all projects. Branch-per-feature workflow, meaningful commit messages, and GitHub for hosting all public project repos.</p>
+          </div>
+          <span class="item-badge primary">Version Control</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Linux CLI</h3>
+            <p>Server management, file operations, and bash scripting. Used daily in the HTP deployment environment and during the Summer of AI DevOps module.</p>
+          </div>
+          <span class="item-badge">Systems</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Formspree</h3>
+            <p>Serverless contact form handling on this portfolio — zero backend required, emails delivered instantly.</p>
+          </div>
+          <span class="item-badge">Forms</span>
+        </div>
+        <div class="uses-item">
+          <div class="item-main">
+            <h3>Google Fonts + Font Awesome</h3>
+            <p>Typography (DM Serif Display, Syne, JetBrains Mono) and icon system across portfolio and HTP website pages.</p>
+          </div>
+          <span class="item-badge">Design</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">⚡</span>
+        <p>This page (and the whole portfolio) is built with <strong>zero frameworks</strong> on the frontend — pure HTML, CSS, and vanilla JavaScript. Fast, no build step, deploys anywhere.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <p>© 2026 Dhatrika Shourya · <a href="index.html">Back to portfolio →</a></p>
+  <p>Built with HTML, CSS, vanilla JS · No frameworks · No build step</p>
+</footer>
+
+<script>
+// Theme
+const html = document.documentElement;
+const btn = document.getElementById('themeToggle');
+const icon = document.getElementById('themeIcon');
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
+  icon.textContent = t === 'light' ? '☀️' : '🌙';
+}
+setTheme(localStorage.getItem('theme') || 'dark');
+btn.addEventListener('click', () => setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+// Reveals
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Active sidebar link
+const sections = document.querySelectorAll('.uses-section');
+const links = document.querySelectorAll('.sidebar-nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+  links.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+}, { passive: true });
+</script>
+</body>
+</html>
